@@ -183,6 +183,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ferror{color:#ff8a80}}
 :root[data-theme="dark"] .ferror{color:#ff8a80}
 .fnote{color:var(--muted);font-size:.9rem}
+.count{color:var(--muted);font-size:.85rem;justify-self:end;font-variant-numeric:tabular-nums}
+.field input.bad,.field select.bad,.checks.bad{border-color:#b3261e;outline:2px solid #b3261e}
 .intake .btn{justify-self:start}
 .intake pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--mist);border:1px solid var(--line);border-radius:6px;padding:1rem;margin:0;font:inherit;font-size:.95rem}
 .intake .copied{color:var(--muted)}
@@ -345,9 +347,9 @@ footer .wrap{padding-block:1.6rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;j
         <form id="intake" class="intake" novalidate>
           <h3>Request a visit</h3>
           <div class="fgrid">
-            <label class="field"><span>Your name *</span><input id="f-name" name="name" type="text" autocomplete="name" required></label>
-            <label class="field"><span>Phone *</span><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></label>
-            <label class="field"><span>Email</span><input id="f-email" name="email" type="email" autocomplete="email"></label>
+            <label class="field"><span>Your name *</span><input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="60" pattern="[A-Za-zÀ-ÖØ-öø-ÿ .'\-]{2,60}" title="Letters, spaces, apostrophes, periods and hyphens only"></label>
+            <label class="field"><span>Phone *</span><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" pattern="[0-9 ()+.\-]{10,20}" placeholder="(541) 555-1234" title="Numbers only, with optional spaces, dashes or parentheses"></label>
+            <label class="field"><span>Email</span><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="100" placeholder="you@example.com"></label>
             <label class="field"><span>Town *</span>
               <select id="f-town" name="town" required>
                 <option value="">Choose your town</option>
@@ -356,7 +358,7 @@ footer .wrap{padding-block:1.6rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;j
                 <option>Underwood</option><option>Somewhere else</option>
               </select>
             </label>
-            <label class="field full"><span>Street address</span><input id="f-address" name="address" type="text" autocomplete="street-address"></label>
+            <label class="field full"><span>Street address</span><input id="f-address" name="address" type="text" autocomplete="street-address" maxlength="120"></label>
           </div>
           <fieldset class="field full">
             <legend>What do you need? *</legend>
@@ -378,7 +380,7 @@ footer .wrap{padding-block:1.6rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;j
               <select id="f-when" name="when"><option value="">Any time</option><option>Weekday mornings</option><option>Weekday afternoons</option><option>Weekends</option></select>
             </label>
           </div>
-          <label class="field full"><span>Anything else we should know?</span><textarea id="f-notes" name="notes" rows="3" placeholder="Heavy moss on the north side, gutters overflow by the garage..."></textarea></label>
+          <label class="field full"><span>Anything else we should know?</span><textarea id="f-notes" name="notes" rows="3" maxlength="500" placeholder="Heavy moss on the north side, gutters overflow by the garage..."></textarea><small class="count" id="f-notes-count" aria-live="polite">0 / 500</small></label>
           <p class="ferror" id="f-error" role="alert" hidden></p>
           <button class="btn btn-primary" type="submit">Request my free estimate</button>
           <p class="fnote">We only use your details to set up your visit.</p>
@@ -442,21 +444,53 @@ var FORM_ENDPOINT = '';
 var form = document.getElementById('intake');
 var done = document.getElementById('intake-done');
 var errEl = document.getElementById('f-error');
-function val(id){ return document.getElementById(id).value.trim(); }
+var LIMITS = {'f-name':60,'f-phone':20,'f-email':100,'f-address':120,'f-notes':500};
+/* Clean a value: drop invisible control characters, squeeze extra spaces, trim, and cap the length.
+   One-line fields also lose line breaks so nobody can add extra lines to the email. */
+function clean(id){
+  var v = document.getElementById(id).value || '';
+  var multi = id === 'f-notes';
+  v = multi ? v.replace(/[\u0000-\u0009\u000B-\u001F\u007F\u200B-\u200F\u2028\u2029]/g,'')
+            : v.replace(/[\u0000-\u001F\u007F\u200B-\u200F\u2028\u2029]/g,' ');
+  v = multi ? v.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n') : v.replace(/\s+/g,' ');
+  v = v.trim();
+  if (LIMITS[id]) v = v.slice(0, LIMITS[id]);
+  return v;
+}
+function val(id){ return clean(id); }
+var NAME_RE  = /^[A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u00FF .'\-]{2,60}$/;
+var PHONE_RE = /^[0-9 ()+.\-]{10,20}$/;
+var EMAIL_RE = /^[^\s@<>()",;:]{1,64}@[A-Za-z0-9.\-]{1,185}\.[A-Za-z]{2,24}$/;
+var notes = document.getElementById('f-notes'), notesCount = document.getElementById('f-notes-count');
+notes.addEventListener('input', function(){ notesCount.textContent = notes.value.length + ' / 500'; });
+function mark(el, bad){ el.classList.toggle('bad', bad); if(el.setAttribute) el.setAttribute('aria-invalid', bad ? 'true' : 'false'); }
 form.addEventListener('submit', function(e){
   e.preventDefault();
   var services = Array.prototype.slice.call(form.querySelectorAll('input[name="service"]:checked')).map(function(c){return c.value;});
-  var missing = [];
-  if(!val('f-name')) missing.push('your name');
-  if(!val('f-phone')) missing.push('a phone number');
-  if(!val('f-town')) missing.push('your town');
-  if(!services.length) missing.push('at least one service');
-  if(missing.length){ errEl.textContent = 'Please add ' + missing.join(', ') + '.'; errEl.hidden = false; return; }
+  var problems = [];
+  var name = val('f-name'), phone = val('f-phone'), email = val('f-email');
+  var digits = phone.replace(/\D/g,'');
+  var nameBad = !NAME_RE.test(name);
+  var phoneBad = !PHONE_RE.test(phone) || digits.length < 10 || digits.length > 11;
+  var emailBad = email !== '' && !EMAIL_RE.test(email);
+  var townBad = !val('f-town');
+  var svcBad = !services.length;
+  if(nameBad) problems.push('your name (letters only)');
+  if(phoneBad) problems.push('a 10-digit phone number');
+  if(emailBad) problems.push('a valid email, or leave it blank');
+  if(townBad) problems.push('your town');
+  if(svcBad) problems.push('at least one service');
+  mark(document.getElementById('f-name'), nameBad);
+  mark(document.getElementById('f-phone'), phoneBad);
+  mark(document.getElementById('f-email'), emailBad);
+  mark(document.getElementById('f-town'), townBad);
+  mark(form.querySelector('.checks'), svcBad);
+  if(problems.length){ errEl.textContent = 'Please check: ' + problems.join(', ') + '.'; errEl.hidden = false; return; }
   errEl.hidden = true;
   var lines = [
-    'Name: ' + val('f-name'),
-    'Phone: ' + val('f-phone'),
-    'Email: ' + (val('f-email') || '-'),
+    'Name: ' + name,
+    'Phone: ' + phone,
+    'Email: ' + (email || '-'),
     'Town: ' + val('f-town'),
     'Address: ' + (val('f-address') || '-'),
     'Services: ' + services.join(', '),
