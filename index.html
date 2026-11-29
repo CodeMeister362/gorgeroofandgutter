@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Gorge Roof &amp; Gutter Co.</title>
+<meta name="description" content="Roof cleaning, moss removal and gutter cleaning in Hood River and the Columbia River Gorge. Free on-site estimates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: full-width colored bands (fir hero, mist body, basalt footer), content in a 1080px column; cards only for the three services. */
+:root{
+  --fir:#1f3a2e;          /* deep evergreen, hero + headings */
+  --fir-2:#2c5242;
+  --river:#2f7d8c;        /* Columbia blue-teal accent */
+  --river-ink:#1d5f6c;
+  --moss:#8aa05a;         /* small highlights */
+  --mist:#f2f5f3;         /* page ground, cool green-grey */
+  --card:#ffffff;
+  --ink:#17221d;
+  --muted:#4d5c55;
+  --line:#d5ddd8;
+  --basalt:#232826;
+  --on-dark:#f2f5f3;
+  --ph-bg:#fff6d6; --ph-fg:#6b5200; --ph-line:#d9b84a;
+  --font-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --font-body:"Source Sans 3",-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --fir:#16291f; --fir-2:#1f3a2e; --river:#5fb3c2; --river-ink:#7cc6d3; --moss:#a6bd72;
+  --mist:#121816; --card:#1b2320; --ink:#e6ece9; --muted:#a3b2ab; --line:#2e3a35;
+  --basalt:#0c100e; --on-dark:#e6ece9;
+  --ph-bg:#3a3214; --ph-fg:#f3dc8a; --ph-line:#8c7428; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --fir:#16291f; --fir-2:#1f3a2e; --river:#5fb3c2; --river-ink:#7cc6d3; --moss:#a6bd72;
+  --mist:#121816; --card:#1b2320; --ink:#e6ece9; --muted:#a3b2ab; --line:#2e3a35;
+  --basalt:#0c100e; --on-dark:#e6ece9;
+  --ph-bg:#3a3214; --ph-fg:#f3dc8a; --ph-line:#8c7428; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--mist);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(2rem,4.5vw,2.8rem);font-weight:800;color:var(--fir);text-transform:uppercase;letter-spacing:.01em}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) h2{color:var(--ink)}}
+:root[data-theme="dark"] h2{color:var(--ink)}
+p{margin:0}
+a{color:var(--river-ink)}
+.eyebrow{font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.95rem;color:var(--river-ink)}
+section{padding-block:clamp(3rem,7vw,5rem)}
+.sec-head{display:grid;gap:.5rem;max-width:40rem;margin-bottom:2rem}
+.sec-head p{color:var(--muted)}
+
+/* placeholder marker: things nate still needs to fill in */
+.ph{background:var(--ph-bg);color:var(--ph-fg);border:1px dashed var(--ph-line);border-radius:4px;padding:0 .35em;font-weight:600;white-space:nowrap}
+
+/* top bar */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--fir);color:var(--on-dark);border-bottom:1px solid rgba(255,255,255,.08)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--fir)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.7rem}
+.brand{font-family:var(--font-display);font-weight:800;font-size:1.35rem;letter-spacing:.02em;text-transform:uppercase;color:var(--on-dark);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--moss)}
+.topbar nav{display:flex;gap:1.25rem;align-items:center}
+.topbar nav a{color:var(--on-dark);text-decoration:none;font-weight:600;font-size:.95rem;opacity:.85}
+.topbar nav a:hover{opacity:1}
+.topbar nav .navlinks{display:flex;gap:1.25rem}
+@media (max-width:720px){.topbar nav .navlinks{display:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-family:var(--font-display);font-weight:700;font-size:1.15rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border-radius:6px;padding:.8rem 1.4rem;border:2px solid transparent;cursor:pointer;line-height:1}
+.btn-primary{background:var(--river);color:#fff}
+.btn-primary:hover{filter:brightness(1.08)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn-primary{color:#0c1a1d}}
+:root[data-theme="dark"] .btn-primary{color:#0c1a1d}
+.btn-ghost{border-color:rgba(242,245,243,.55);color:var(--on-dark);background:transparent}
+.btn-ghost:hover{border-color:var(--on-dark)}
+.btn-sm{font-size:.95rem;padding:.55rem .9rem}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--moss);outline-offset:3px}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--fir) 0%,var(--fir-2) 100%);color:var(--on-dark);padding-block:clamp(3rem,8vw,5.5rem) 0}
+.hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:2.5rem;align-items:end}
+@media (max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(2.8rem,8vw,5.2rem);font-weight:800;text-transform:uppercase;letter-spacing:.005em}
+.hero h1 em{font-style:normal;color:var(--moss)}
+.hero .lede{font-size:1.2rem;max-width:34rem;margin-top:1.1rem;opacity:.92}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.hero .eyebrow{color:var(--moss);margin-bottom:.8rem;display:block}
+.facts{list-style:none;margin:0;padding:1.25rem 1.4rem;border:1px solid rgba(242,245,243,.2);border-radius:8px;display:grid;gap:.85rem;background:rgba(0,0,0,.12)}
+.facts li{display:grid;grid-template-columns:1.6rem 1fr;gap:.6rem;align-items:start}
+.facts svg{width:1.3rem;height:1.3rem;margin-top:.2rem;stroke:var(--moss);fill:none;stroke-width:2.2}
+.ridge{display:block;width:100%;height:auto;margin-top:3rem}
+.ridge .r1{fill:var(--fir-2)}
+.ridge .r2{fill:var(--mist)}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+@media (max-width:860px){.services{grid-template-columns:1fr}}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1.6rem;display:grid;gap:.8rem;align-content:start;min-width:0}
+.svc .icon{width:2.6rem;height:2.6rem;border-radius:6px;background:var(--fir);display:grid;place-items:center}
+.svc .icon svg{width:1.5rem;height:1.5rem;stroke:var(--moss);fill:none;stroke-width:2}
+.svc h3{font-size:1.65rem;font-weight:700;text-transform:uppercase;color:var(--ink)}
+.svc p{color:var(--muted)}
+.svc ul{margin:0;padding-left:1.1rem;color:var(--ink);display:grid;gap:.2rem}
+.svc-link{border-top:1px solid var(--line);padding-top:.8rem;font-weight:700;text-decoration:none}
+.svc-link:hover{text-decoration:underline}
+
+/* why */
+.why{background:var(--card);border-block:1px solid var(--line)}
+.why-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 3rem}
+@media (max-width:720px){.why-grid{grid-template-columns:1fr}}
+.why-item{display:grid;grid-template-columns:auto 1fr;gap:1rem;min-width:0}
+.why-item .mark{width:.5rem;border-radius:2px;background:var(--river)}
+.why-item h3{font-size:1.45rem;font-weight:700;text-transform:uppercase;color:var(--ink);margin-bottom:.3rem}
+.why-item p{color:var(--muted)}
+
+/* season strip: Gorge-specific detail */
+.season{margin-top:3rem;border:1px solid var(--line);border-radius:8px;overflow-x:auto;background:var(--mist)}
+.season table{width:100%;border-collapse:collapse;min-width:560px;font-size:.98rem}
+.season th,.season td{padding:.75rem 1rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.season tr:last-child td{border-bottom:0}
+.season th{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.06em;font-size:1rem;color:var(--muted)}
+.season td:first-child{font-weight:700;white-space:nowrap;color:var(--ink)}
+.season caption{caption-side:top;text-align:left;padding:1rem 1rem 0;font-family:var(--font-display);font-weight:700;font-size:1.3rem;text-transform:uppercase;color:var(--ink)}
+
+/* area */
+.area-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+@media (max-width:780px){.area-grid{grid-template-columns:1fr}}
+.towns{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:1.25rem 0 0}
+.towns li{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.35rem .9rem;font-weight:600}
+.towns li.home{background:var(--fir);color:var(--on-dark);border-color:var(--fir)}
+.note{color:var(--muted);font-size:.95rem;margin-top:1rem}
+.mapbox{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapbox .riv{fill:none;stroke:var(--river);stroke-width:10;stroke-linecap:round;opacity:.85}
+.mapbox .dot{fill:var(--fir)}
+.mapbox .dot.home{fill:var(--river)}
+.mapbox text{fill:var(--ink);font-family:var(--font-body);font-size:13px;font-weight:600}
+.mapbox .state{fill:var(--muted);font-size:11px;letter-spacing:.14em;font-weight:700}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .mapbox .dot{fill:var(--moss)}}
+:root[data-theme="dark"] .mapbox .dot{fill:var(--moss)}
+
+/* contact */
+.contact{background:var(--fir);color:var(--on-dark)}
+.contact h2{color:var(--on-dark)!important}
+.contact .sec-head p{color:var(--on-dark);opacity:.85}
+.contact .eyebrow{color:var(--moss)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+@media (max-width:720px){.contact-grid{grid-template-columns:1fr}}
+.cbox{border:1px solid rgba(242,245,243,.22);border-radius:8px;padding:1.4rem;display:grid;gap:.6rem;background:rgba(0,0,0,.14);min-width:0}
+.cbox .label{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.1em;font-weight:700;opacity:.8}
+.cbox .value{font-family:var(--font-display);font-size:clamp(1.6rem,4vw,2.1rem);font-weight:700;user-select:all;overflow-wrap:anywhere}
+.cbox .value a{color:var(--on-dark);text-decoration:none}
+.cbox .row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.cbox .copied{font-size:.9rem;opacity:.85}
+.checklist{margin-top:1.25rem;border:1px solid rgba(242,245,243,.22);border-radius:8px;padding:1.4rem;background:rgba(0,0,0,.14)}
+.checklist h3{font-size:1.4rem;text-transform:uppercase;margin-bottom:.6rem}
+.checklist ol{margin:0;padding-left:1.25rem;display:grid;gap:.3rem}
+.quote-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:1.25rem;align-items:start}
+@media (max-width:820px){.quote-layout{grid-template-columns:1fr}}
+.side{display:grid;gap:1.25rem;min-width:0}
+.sidenote{opacity:.85;font-size:.95rem}
+.value-sm{font-size:clamp(1.15rem,3vw,1.4rem)!important}
+.intake{background:var(--card);color:var(--ink);border-radius:8px;padding:clamp(1.2rem,3vw,1.8rem);display:grid;gap:1rem;min-width:0}
+.intake h3{font-size:1.6rem;text-transform:uppercase;color:var(--ink)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fgrid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:620px){.fgrid,.fgrid-3{grid-template-columns:1fr}}
+.field{display:grid;gap:.3rem;min-width:0;border:0;padding:0;margin:0}
+.field.full{grid-column:1/-1}
+.field>span,.field legend{font-weight:700;font-size:.95rem;padding:0}
+.field input,.field select,.field textarea{font:inherit;color:var(--ink);background:var(--mist);border:1px solid var(--line);border-radius:6px;padding:.65rem .75rem;width:100%;min-width:0}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid var(--river);outline-offset:0;border-color:var(--river)}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1rem;margin-top:.3rem}
+@media (max-width:520px){.checks{grid-template-columns:1fr}}
+.checks label{display:flex;gap:.55rem;align-items:center;background:var(--mist);border:1px solid var(--line);border-radius:6px;padding:.6rem .75rem;cursor:pointer}
+.checks input{width:1.15rem;height:1.15rem;accent-color:var(--river)}
+.ferror{color:#b3261e;font-weight:700}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ferror{color:#ff8a80}}
+:root[data-theme="dark"] .ferror{color:#ff8a80}
+.fnote{color:var(--muted);font-size:.9rem}
+.intake .btn{justify-self:start}
+.intake pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--mist);border:1px solid var(--line);border-radius:6px;padding:1rem;margin:0;font:inherit;font-size:.95rem}
+.intake .copied{color:var(--muted)}
+.linkbtn{justify-self:start;background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--river-ink);text-decoration:underline;cursor:pointer}
+
+footer{background:var(--basalt);color:var(--on-dark)}
+footer .wrap{padding-block:1.6rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between;font-size:.92rem;opacity:.85}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">Gorge <span>Roof &amp; Gutter</span> Co.</a>
+    <nav aria-label="Main">
+      <div class="navlinks">
+        <a href="#services">Services</a>
+        <a href="#why">Why us</a>
+        <a href="#area">Service area</a>
+      </div>
+      <a class="btn btn-primary btn-sm" href="#quote">Book a free estimate</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Hood River &amp; the Columbia River Gorge</span>
+        <h1 id="hero-title">Clean roofs.<br><em>Clear gutters.</em></h1>
+        <p class="lede">Moss, needles and Gorge wind take a toll on every roof. We clean it off gently, clear your gutters and downspouts, and leave the yard tidier than we found it.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#quote">Book a free on-site estimate</a>
+          <a class="btn btn-ghost" href="tel:+13865069858">Call (386) 506-9858</a>
+        </div>
+      </div>
+      <ul class="facts" aria-label="At a glance">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Free, no-pressure estimates at your home</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Soft-wash methods that are safe for shingles</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Locally owned, right here in the Gorge</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Call, email, or fill out a 1-minute form</span></li>
+      </ul>
+    </div>
+    <svg class="ridge" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+      <path class="r1" d="M0 70 L120 40 L210 58 L330 18 L430 50 L540 30 L640 55 L760 12 L870 48 L980 28 L1090 52 L1200 34 L1200 90 L0 90Z"/>
+      <path class="r2" d="M0 90 L0 80 L160 62 L300 76 L470 56 L620 74 L800 54 L960 72 L1100 60 L1200 70 L1200 90Z"/>
+    </svg>
+  </section>
+
+  <section id="services" aria-labelledby="svc-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">What we do</span>
+        <h2 id="svc-title">Services</h2>
+        <p>Every job starts with a free visit. We come out, look at your roof and gutters in person, and give you a written estimate before any work begins.</p>
+      </div>
+      <div class="services">
+        <article class="svc">
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></div>
+          <h3>Roof cleaning</h3>
+          <p>A low-pressure soft wash that lifts dirt, black streaks and stains without stripping shingle granules.</p>
+          <ul><li>Asphalt shingle, metal and cedar roofs</li><li>Skylights and flashing checked</li><li>Debris cleared off valleys</li></ul>
+          <a class="svc-link" href="#quote">Book a free estimate</a>
+        </article>
+        <article class="svc">
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-5 0-8-3.5-8-8 4 0 8 3 8 8zM12 21c5 0 8-3.5 8-8-4 0-8 3-8 8zM12 21V9"/><path d="M12 9c0-3 2-5 4-6-1 3-2 5-4 6z"/></svg></div>
+          <h3>Moss &amp; algae removal</h3>
+          <p>Our wet Gorge winters grow thick moss, especially on shaded, north-facing slopes. We remove it by hand and treat the roof to slow regrowth.</p>
+          <ul><li>Hand removal, no scraping damage</li><li>Moss-inhibiting treatment</li><li>Optional yearly touch-up visit</li></ul>
+          <a class="svc-link" href="#quote">Book a free estimate</a>
+        </article>
+        <article class="svc">
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-2 4H5z"/><path d="M17 11v9"/><path d="M14 20h6"/></svg></div>
+          <h3>Gutter cleaning</h3>
+          <p>Fir needles, oak leaves and blown-in grit clog gutters fast here. We clear them out, flush the downspouts and bag the mess.</p>
+          <ul><li>Gutters scooped and flushed</li><li>Downspouts tested for flow</li><li>Loose hangers and leaks noted</li></ul>
+          <a class="svc-link" href="#quote">Book a free estimate</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" class="why" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Why choose us</span>
+        <h2 id="why-title">Built for Gorge weather</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-item"><span class="mark"></span><div><h3>Gentle on your roof</h3><p>We use soft washing and hand tools instead of high-pressure blasting, so your shingles keep their life.</p></div></div>
+        <div class="why-item"><span class="mark"></span><div><h3>Local and easy to reach</h3><p>You talk to the owner, not a call center. Questions get a real answer, usually the same day.</p></div></div>
+        <div class="why-item"><span class="mark"></span><div><h3>Free on-site estimates</h3><p>We see your home in person, so you know exactly what the job includes before we start. No surprise add-ons when the job is done.</p></div></div>
+        <div class="why-item"><span class="mark"></span><div><h3>We clean up after ourselves</h3><p>Moss, needles and gunk get bagged and hauled off. Your beds, decks and walkways stay clean.</p></div></div>
+      </div>
+
+      <div class="season">
+        <table>
+          <caption>When to book in the Gorge</caption>
+          <thead><tr><th scope="col">Season</th><th scope="col">What's happening on your roof</th><th scope="col">Good time for</th></tr></thead>
+          <tbody>
+            <tr><td>Spring</td><td>Moss is soft and growing after the wet months</td><td>Moss removal and treatment</td></tr>
+            <tr><td>Summer</td><td>Dry and dusty; good weather for a full wash</td><td>Roof soft wash</td></tr>
+            <tr><td>Fall</td><td>Oak leaves and fir needles drop, east wind piles them in</td><td>Gutter cleaning before the rains</td></tr>
+            <tr><td>Winter</td><td>Rain, ice and clogged downspouts cause overflow</td><td>Downspout checks between storms</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="area" aria-labelledby="area-title">
+    <div class="wrap area-grid">
+      <div>
+        <div class="sec-head" style="margin-bottom:0">
+          <span class="eyebrow">Service area</span>
+          <h2 id="area-title">Hood River and nearby Gorge towns</h2>
+          <p>Based in Hood River, serving both sides of the river.</p>
+        </div>
+        <ul class="towns">
+          <li class="home">Hood River</li>
+          <li>Odell</li>
+          <li>Parkdale</li>
+          <li>Mosier</li>
+          <li>Cascade Locks</li>
+          <li>The Dalles</li>
+          <li>White Salmon</li>
+          <li>Bingen</li>
+          <li>Underwood</li>
+        </ul>
+        <p class="note">Not on the list? Ask anyway. We travel for larger jobs.</p>
+      </div>
+      <div class="mapbox" aria-hidden="true">
+        <svg viewBox="0 0 520 260">
+          <text class="state" x="20" y="34">WASHINGTON</text>
+          <text class="state" x="20" y="240">OREGON</text>
+          <path class="riv" d="M10 150 C 90 140, 140 120, 200 122 S 320 128, 370 118 S 470 96, 510 104"/>
+          <circle class="dot" cx="60" cy="168" r="6"/><text x="38" y="194">Cascade Locks</text>
+          <circle class="dot" cx="215" cy="98" r="6"/><text x="168" y="84">Underwood</text>
+          <circle class="dot" cx="262" cy="100" r="6"/><text x="252" y="62">White Salmon</text>
+          <circle class="dot" cx="282" cy="104" r="5"/><text x="292" y="88">Bingen</text>
+          <circle class="dot home" cx="250" cy="146" r="9"/><text x="212" y="174">Hood River</text>
+          <circle class="dot" cx="262" cy="198" r="5"/><text x="274" y="202">Odell</text>
+          <circle class="dot" cx="246" cy="232" r="5"/><text x="258" y="238">Parkdale</text>
+          <circle class="dot" cx="340" cy="140" r="5"/><text x="326" y="164">Mosier</text>
+          <circle class="dot" cx="470" cy="122" r="6"/><text x="430" y="150">The Dalles</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="quote" class="contact" aria-labelledby="quote-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Free estimate</span>
+        <h2 id="quote-title">Book your free on-site estimate</h2>
+        <p>Fill out the form, call, or email, and we will set up a time to come out. We usually reply within a day.</p>
+      </div>
+      <div class="quote-layout">
+        <form id="intake" class="intake" novalidate>
+          <h3>Request a visit</h3>
+          <div class="fgrid">
+            <label class="field"><span>Your name *</span><input id="f-name" name="name" type="text" autocomplete="name" required></label>
+            <label class="field"><span>Phone *</span><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></label>
+            <label class="field"><span>Email</span><input id="f-email" name="email" type="email" autocomplete="email"></label>
+            <label class="field"><span>Town *</span>
+              <select id="f-town" name="town" required>
+                <option value="">Choose your town</option>
+                <option>Hood River</option><option>Odell</option><option>Parkdale</option><option>Mosier</option>
+                <option>Cascade Locks</option><option>The Dalles</option><option>White Salmon</option><option>Bingen</option>
+                <option>Underwood</option><option>Somewhere else</option>
+              </select>
+            </label>
+            <label class="field full"><span>Street address</span><input id="f-address" name="address" type="text" autocomplete="street-address"></label>
+          </div>
+          <fieldset class="field full">
+            <legend>What do you need? *</legend>
+            <div class="checks">
+              <label><input id="f-svc-roof" type="checkbox" name="service" value="Roof cleaning"> Roof cleaning</label>
+              <label><input id="f-svc-moss" type="checkbox" name="service" value="Moss and algae removal"> Moss &amp; algae removal</label>
+              <label><input id="f-svc-gutter" type="checkbox" name="service" value="Gutter cleaning"> Gutter cleaning</label>
+              <label><input id="f-svc-unsure" type="checkbox" name="service" value="Not sure, please take a look"> Not sure yet</label>
+            </div>
+          </fieldset>
+          <div class="fgrid fgrid-3">
+            <label class="field"><span>Home height</span>
+              <select id="f-stories" name="stories"><option value="">Choose one</option><option>1 story</option><option>2 stories</option><option>3 or more stories</option></select>
+            </label>
+            <label class="field"><span>Best way to reach you</span>
+              <select id="f-contact" name="contact"><option>Call</option><option>Text</option><option>Email</option></select>
+            </label>
+            <label class="field"><span>Best time for a visit</span>
+              <select id="f-when" name="when"><option value="">Any time</option><option>Weekday mornings</option><option>Weekday afternoons</option><option>Weekends</option></select>
+            </label>
+          </div>
+          <label class="field full"><span>Anything else we should know?</span><textarea id="f-notes" name="notes" rows="3" placeholder="Heavy moss on the north side, gutters overflow by the garage..."></textarea></label>
+          <p class="ferror" id="f-error" role="alert" hidden></p>
+          <button class="btn btn-primary" type="submit">Request my free estimate</button>
+          <p class="fnote">We only use your details to set up your visit.</p>
+        </form>
+
+        <div class="intake done" id="intake-done" hidden>
+          <h3>Almost done</h3>
+          <p>Your email app should have opened with your request filled in. Press <strong>Send</strong> there and we will get back to you within a day to set up a time.</p>
+          <p>If nothing opened, copy your request and email it to <strong>gorgeroofandgutter@gmail.com</strong>, or just call or text <strong>(386) 506-9858</strong>.</p>
+          <pre id="f-summary"></pre>
+          <div class="row"><button class="btn btn-primary btn-sm" type="button" id="copy-summary">Copy my request</button><span class="copied" aria-live="polite"></span></div>
+          <button class="linkbtn" type="button" id="intake-back">Edit my request</button>
+        </div>
+
+        <div class="side">
+          <div class="cbox">
+            <span class="label">Call or text</span>
+            <span class="value" id="phone"><a href="tel:+13865069858">(386) 506-9858</a></span>
+            <div class="row"><button class="btn btn-ghost btn-sm" type="button" data-copy="phone">Copy number</button><span class="copied" aria-live="polite"></span></div>
+          </div>
+          <div class="cbox">
+            <span class="label">Email</span>
+            <span class="value value-sm" id="email"><a href="mailto:gorgeroofandgutter@gmail.com">gorgeroofandgutter@gmail.com</a></span>
+            <div class="row"><button class="btn btn-ghost btn-sm" type="button" data-copy="email">Copy email</button><span class="copied" aria-live="polite"></span></div>
+          </div>
+          <p class="sidenote">Have a photo of your roof or gutters? Email it to us. It helps us plan the visit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Gorge Roof &amp; Gutter Co. &middot; Hood River, Oregon</span>
+    <span>(386) 506-9858 &middot; gorgeroofandgutter@gmail.com</span>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var el = document.getElementById(btn.getAttribute('data-copy'));
+    var text = el.textContent.trim();
+    var msg = btn.parentElement.querySelector('.copied');
+    function selectIt(){
+      var r = document.createRange(); r.selectNodeContents(el);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      msg.textContent = 'Selected. Press copy on your device.';
+    }
+    try{
+      navigator.clipboard.writeText(text).then(function(){ msg.textContent = 'Copied'; }, selectIt);
+    }catch(e){ selectIt(); }
+  });
+});
+
+/* Intake form. Right now it opens the visitor's email app with the request filled in.
+   To deliver straight to the inbox later, set FORM_ENDPOINT to a form service URL. */
+var BUSINESS_EMAIL = 'gorgeroofandgutter@gmail.com';
+var FORM_ENDPOINT = '';
+var form = document.getElementById('intake');
+var done = document.getElementById('intake-done');
+var errEl = document.getElementById('f-error');
+function val(id){ return document.getElementById(id).value.trim(); }
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  var services = Array.prototype.slice.call(form.querySelectorAll('input[name="service"]:checked')).map(function(c){return c.value;});
+  var missing = [];
+  if(!val('f-name')) missing.push('your name');
+  if(!val('f-phone')) missing.push('a phone number');
+  if(!val('f-town')) missing.push('your town');
+  if(!services.length) missing.push('at least one service');
+  if(missing.length){ errEl.textContent = 'Please add ' + missing.join(', ') + '.'; errEl.hidden = false; return; }
+  errEl.hidden = true;
+  var lines = [
+    'Name: ' + val('f-name'),
+    'Phone: ' + val('f-phone'),
+    'Email: ' + (val('f-email') || '-'),
+    'Town: ' + val('f-town'),
+    'Address: ' + (val('f-address') || '-'),
+    'Services: ' + services.join(', '),
+    'Home height: ' + (val('f-stories') || '-'),
+    'Best way to reach me: ' + val('f-contact'),
+    'Best time for a visit: ' + (val('f-when') || 'Any time'),
+    'Notes: ' + (val('f-notes') || '-')
+  ];
+  var body = lines.join('\n');
+  document.getElementById('f-summary').textContent = body;
+  if(FORM_ENDPOINT){
+    fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({subject:'Estimate visit request from '+val('f-name'),message:body})}).catch(function(){});
+  } else {
+    var href = 'mailto:' + BUSINESS_EMAIL + '?subject=' + encodeURIComponent('Estimate visit request from ' + val('f-name')) + '&body=' + encodeURIComponent(body);
+    try{ window.location.href = href; }catch(err){}
+  }
+  form.hidden = true; done.hidden = false;
+  done.scrollIntoView({behavior:'smooth',block:'start'});
+});
+document.getElementById('intake-back').addEventListener('click', function(){ done.hidden = true; form.hidden = false; });
+document.getElementById('copy-summary').addEventListener('click', function(){
+  var el = document.getElementById('f-summary');
+  var msg = this.parentElement.querySelector('.copied');
+  function selectIt(){ var r=document.createRange(); r.selectNodeContents(el); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); msg.textContent='Selected. Press copy on your device.'; }
+  try{ navigator.clipboard.writeText(el.textContent).then(function(){ msg.textContent='Copied'; }, selectIt); }catch(e){ selectIt(); }
+});
+</script>
+
+</body>
+</html>
